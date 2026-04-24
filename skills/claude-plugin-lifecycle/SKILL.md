@@ -166,7 +166,7 @@ After the fix pass, re-run the checklist — the plugin should be at 17/17.
 
 ## When NOT to use this pattern
 
-- **Pure read-only plugins** (no OAuth, no CLI on PATH, no settings.json merge, no skill-Read symlinks). They don't need a `:init` command; the install dance collapses to 3 steps (skip the `:init` line).
+- **Strictly read-only plugins that don't even want short-form invocation.** If you have no OAuth, no CLI on PATH, no settings.json merge, no skill-Read symlinks, AND you're happy with only the plugin-namespaced form (`<plugin>:<command>` / `<plugin>:<skill>`), you don't need a `:init` command — the install dance collapses to 3 steps. Note: even minimal read-only skill-only plugins often benefit from a one-gate init that creates a user-level skill symlink for short-form access. `claude-plugin-lifecycle` itself is an example of this — its init creates a single `~/.claude/skills/<plugin>/` symlink and that's it.
 - **Plugins distributed only via local-clone** (`claude --plugin-dir`). The marketplace dance doesn't apply, but the README's manual-install section can still document the `ln -sf` pattern from rule 3.
 
 ## What goes where

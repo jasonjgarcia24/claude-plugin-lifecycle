@@ -31,8 +31,6 @@ Three reference files load on demand:
 
 ## Quick Start
 
-This plugin is read-only (skill content only, no setup needed). Install is 3 steps; uninstall is 2.
-
 <details>
 <summary><b>Claude Code — Marketplace (recommended)</b></summary>
 
@@ -40,9 +38,10 @@ This plugin is read-only (skill content only, no setup needed). Install is 3 ste
 /plugin marketplace add jasonjgarcia24/claude-plugin-lifecycle
 /plugin install claude-plugin-lifecycle@jason-claude-plugin-lifecycle
 /reload-plugins
+/claude-plugin-lifecycle:init
 ```
 
-The third step (`/reload-plugins`) is required — Claude Code doesn't auto-reload after `/plugin install`, so without it the new skill won't be callable in your current session.
+The first two add the marketplace and install the plugin; the third reloads the current session so the new commands are callable without restarting Claude Code; the fourth creates a user-level symlink at `~/.claude/skills/claude-plugin-lifecycle/` pointing into the plugin install, giving you short-form access to the skill (`claude-plugin-lifecycle`) in addition to the plugin-namespaced form (`claude-plugin-lifecycle:claude-plugin-lifecycle`). `/claude-plugin-lifecycle:init` is idempotent — re-running it only fixes what's missing.
 
 To pull a newer version later:
 
@@ -51,6 +50,7 @@ To pull a newer version later:
 /plugin uninstall claude-plugin-lifecycle@jason-claude-plugin-lifecycle
 /plugin install claude-plugin-lifecycle@jason-claude-plugin-lifecycle
 /reload-plugins
+/claude-plugin-lifecycle:init
 ```
 
 (The explicit `/plugin uninstall` in the middle is deliberate — `/plugin install` silently skips already-installed plugins, so a vanilla rerun won't pick up upstream changes. This gotcha is one of the 8 design rules the skill itself documents.)
@@ -65,12 +65,23 @@ To pull a newer version later:
 <details>
 <summary><b>Uninstall</b></summary>
 
+Three steps. The first cleans up the user-level symlink init created; the next two remove the plugin and marketplace.
+
 ```
+/claude-plugin-lifecycle:init --remove
 /plugin uninstall claude-plugin-lifecycle@jason-claude-plugin-lifecycle
 /plugin marketplace remove jason-claude-plugin-lifecycle
 ```
 
-No `--remove` step needed — this plugin doesn't install any user-level shims, so there's nothing to clean up beyond the plugin uninstall itself.
+**`--remove` removes** (only if it exists and points at a claude-plugin-lifecycle path):
+
+- `~/.claude/skills/claude-plugin-lifecycle` symlink (the short-form alias for the skill)
+
+**`--remove` does NOT touch:**
+
+- The plugin install itself at `~/.claude/plugins/...` — that goes away when you run `/plugin uninstall`
+- `~/.claude/settings.json` — this plugin never writes to it
+- Any user-created skills, agents, or commands that happen to share the name
 
 </details>
 

@@ -8,5 +8,6 @@
   "homepage": "https://github.com/jasonjgarcia24/claude-plugin-lifecycle",
   "repository": "https://github.com/jasonjgarcia24/claude-plugin-lifecycle",
   "license": "MIT",
+  "commands": "./commands",
   "skills": "./skills"
 }
