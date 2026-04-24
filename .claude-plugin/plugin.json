@@ -1,0 +1,12 @@
+{
+  "name": "claude-plugin-lifecycle",
+  "description": "Guidance skill for creating Claude Code plugins with a canonical install / init / --remove lifecycle. Codifies the conventions lived in by email-sweep and claude-dev-team — plugin.json/marketplace.json shape, the /<plugin>:init slash command (Setup + Cleanup modes), README install/upgrade/uninstall blocks, and the 8 design rules covering safety and consistency.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Jason J. Garcia"
+  },
+  "homepage": "https://github.com/jasonjgarcia24/claude-plugin-lifecycle",
+  "repository": "https://github.com/jasonjgarcia24/claude-plugin-lifecycle",
+  "license": "MIT",
+  "skills": "./skills"
+}

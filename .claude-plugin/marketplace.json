@@ -1,0 +1,19 @@
+{
+  "name": "jason-claude-plugin-lifecycle",
+  "owner": {
+    "name": "Jason J. Garcia"
+  },
+  "metadata": {
+    "description": "Skill that documents the canonical Claude Code plugin lifecycle pattern — install, /<plugin>:init, /<plugin>:init --remove, uninstall — for plugin authors who want consistency across their toolkit."
+  },
+  "plugins": [
+    {
+      "name": "claude-plugin-lifecycle",
+      "source": {
+        "source": "github",
+        "repo": "jasonjgarcia24/claude-plugin-lifecycle"
+      },
+      "description": "Guidance skill for creating Claude Code plugins with a standard install/init/uninstall flow. Covers plugin.json shape, :init command template (Setup + Cleanup modes), README blocks, and 8 design rules. Reference implementations: email-sweep and claude-dev-team."
+    }
+  ]
+}
