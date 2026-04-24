@@ -29,9 +29,12 @@ Three reference files load on demand:
 
 ---
 
-## Install
+## Quick Start
 
-This plugin is read-only (skill content only, no setup needed). The install dance is 3 steps:
+This plugin is read-only (skill content only, no setup needed). Install is 3 steps; uninstall is 2.
+
+<details>
+<summary><b>Claude Code — Marketplace (recommended)</b></summary>
 
 ```
 /plugin marketplace add jasonjgarcia24/claude-plugin-lifecycle
@@ -52,9 +55,15 @@ To pull a newer version later:
 
 (The explicit `/plugin uninstall` in the middle is deliberate — `/plugin install` silently skips already-installed plugins, so a vanilla rerun won't pick up upstream changes. This gotcha is one of the 8 design rules the skill itself documents.)
 
----
+> **SSH errors?** The marketplace clones repos via SSH. If you don't have SSH keys set up on GitHub, either [add your SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) or switch to HTTPS for fetches only:
+> ```bash
+> git config --global url."https://github.com/".insteadOf "git@github.com:"
+> ```
 
-## Uninstall
+</details>
+
+<details>
+<summary><b>Uninstall</b></summary>
 
 ```
 /plugin uninstall claude-plugin-lifecycle@jason-claude-plugin-lifecycle
@@ -62,6 +71,8 @@ To pull a newer version later:
 ```
 
 No `--remove` step needed — this plugin doesn't install any user-level shims, so there's nothing to clean up beyond the plugin uninstall itself.
+
+</details>
 
 ---
 
